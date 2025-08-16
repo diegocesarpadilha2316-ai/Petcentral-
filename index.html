@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Central Apucarana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos CSS do site... */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f5f0;
+            color: #555;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-top: 0;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 1.6em;
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 5px;
+        }
+
+        h1 strong.rosa {
+            color: #e83e8c;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        h1 strong.preto {
+            color: #222;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #e83e8c;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        h2 strong {
+            color: #594239;
+        }
+
+        h3.section-title {
+            font-size: 2.2em;
+            color: #e83e8c;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        h4.service-title {
+            font-size: 1.8em;
+            color: #594239;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .service-title strong,
+        .about-text strong {
+            color: #e83e8c;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .cta-button {
+            background-color: #8fbc8f;
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: capitalize;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .cta-button:hover {
+            background-color: #6e9c6e;
+            transform: scale(1.02);
+        }
+
+        /* Seção Hero */
+        .hero {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            text-align: left;
+            padding: 50px 20px;
+            background-color: #f8f5f0;
+        }
+
+        .hero-text {
+            max-width: 45%;
+        }
+
+        .hero-image-container {
+            max-width: 45%;
+            text-align: right;
+        }
+
+        .logo {
+            max-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 1.4em;
+            color: #594239;
+            font-weight: 400;
+        }
+
+        .hero h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: #594239;
+        }
+
+        .hero h2 span {
+            color: #e83e8c;
+        }
+
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Seções de conteúdo */
+        .services, .about, .location, .new-section {
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .service-item {
+            margin-bottom: 50px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .icon {
+            width: 40px;
+            margin-bottom: 15px;
+            display: block;
+            margin: 0 auto 15px;
+        }
+
+        .services .section-title {
+            margin-top: 20px;
+        }
+
+        .service-item p {
+            font-size: 1em;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Novo estilo para a imagem e o texto lado a lado */
+        .servico-lado-a-lado {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .servico-lado-a-lado .service-image {
+            width: 40%;
+            min-width: 200px;
+            max-width: 250px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            order: 2;
+        }
+
+        .servico-lado-a-lado .service-content {
+            width: 60%;
+            order: 1;
+        }
+
+        .service-item h4 {
+            font-size: 1.8em;
+            color: #594239;
+            font-family: 'Playfair Display', serif;
+        }
+        .service-item h4 span {
+            color: #e83e8c;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Seção Sobre a Dra. Jéssica */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            text-align: left;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .dra-photo {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #e83e8c;
+        }
+
+        .about-text {
+            max-width: 550px;
+        }
+
+        .about-text p {
+            margin: 0 0 10px;
+            color: #555;
+        }
+
+        .about-text strong {
+            color: #594239;
+        }
+
+        /* Estilos para a seção de depoimentos com rolagem automática */
+        .testimonials {
+            padding: 60px 0;
+            max-width: 100%;
+            margin: 0 auto;
+            text-align: center;
+            background-color: #f8f5f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            padding: 20px 0;
+            gap: 25px;
+            width: calc(325px * 13);
+            animation: scroll 30s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-325px * 12)); }
+        }
+
+        .testimonial-item {
+            flex: 0 0 auto;
+            width: 300px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .testimonial-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: none;
+            display: block;
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-item strong {
+            display: block;
+            color: #594239;
+            font-weight: 600;
+        }
+
+        /* Seção de Localização */
+        .location iframe {
+            width: 100%;
+            max-width: 700px;
+            height: 350px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            margin-top: 20px;
+        }
+
+        /* Botão flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float img {
+            width: 40px;
+            height: 40px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Animações (JavaScript) */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .slide-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Removendo a animação do título h2 para mantê-lo fixo */
+        .title-animation {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .hero-text {
+                max-width: 90%;
+                margin-bottom: 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-image-container {
+                max-width: 90%;
+                text-align: center;
+            }
+
+            .logo {
+                max-width: 150px;
+            }
+
+            .hero h1 {
+                font-size: 1.4em;
+                color: #594239;
+                font-weight: 400;
+                margin-top: 10px;
+            }
+
+            .hero h2 {
+                font-size: 1.8em;
+                margin-bottom: 15px;
+            }
+
+            h3.section-title {
+                font-size: 2em;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .dra-photo {
+                width: 150px;
+                height: 150px;
+            }
+
+            .servico-lado-a-lado {
+                flex-direction: column;
+                text-align: center;
+            }
+            .servico-lado-a-lado .service-image,
+            .servico-lado-a-lado .service-content {
+                width: 100%;
+                order: initial;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/5543996093085" target="_blank" class="whatsapp-float">
+        <img src="https://i.imgur.com/kAKMgzl.png" alt="WhatsApp">
+    </a>
+
+    <main class="hero">
+        <div class="hero-text">
+            <img src="https://i.imgur.com/PcOCfjG.png" alt="Logotipo Pet Central Apucarana" class="logo fade-in">
+            <h1 class="fade-in"><strong class="rosa">Com mais de 10 anos de experiência, somos um pet shop moderno especializado em cães e gatos, </strong><strong class="preto">oferecendo produtos e serviços que garantem bem-estar, saúde e qualidade de vida.</strong></h1>
+            <h1 class="fade-in"><strong class="preto">Cuidar com Amor e Excelência.</strong></h1>
+            <h2><span>Seu Pet Shop de Confiança em Apucarana.</span></h2>
+            <a href="https://wa.me/5543996093085" target="_blank" class="cta-button">Quero levar meu pet 🐾</a>
+        </div>
+        <div class="hero-image-container">
+            <img src="https://i.imgur.com/mSCLI5t.jpeg" alt="Imagem Pet Shop" class="hero-image slide-up fade-in">
+        </div>
+    </main>
+
+    <section class="services">
+        <img src="https://i.imgur.com/lazSI5O.png" alt="Ícone Saúde" class="icon">
+        <h3 class="section-title">Nossos Atendimentos</h3>
+
+        <div class="service-item fade-in servico-lado-a-lado">
+            <div class="service-content">
+                <h4 class="service-title">Consultas e <span>Vacinas</span></h4>
+                <p>Cuidar da saúde do seu pet começa com prevenção. Realizamos consultas clínicas completas e aplicamos vacinas essenciais com toda a segurança, carinho e atenção que eles merecem.</p>
+                <a href="https://wa.me/5543996093085" target="_blank" class="cta-button">Quero levar meu pet 🐾</a>
+            </div>
+            <img src="https://i.imgur.com/uHjM8pD.png" alt="Imagem Consultas e Vacinas" class="service-image">
+        </div>
+
+        <div class="service-item fade-in servico-lado-a-lado">
+            <div class="service-content">
+                <h4 class="service-title">Exames e <span>Diagnósticos</span></h4>
+                <p>Com tecnologia de ponta e agilidade nos resultados, oferecemos exames precisos que auxiliam no diagnóstico rápido e eficaz. Porque cada detalhe importa na saúde do seu pet.</p>
+                <a href="https://wa.me/5543996093085" target="_blank" class="cta-button">Quero levar meu pet 🐾</a>
+            </div>
+            <img src="https://i.imgur.com/7cauJ2C.png" alt="Imagem Exames" class="service-image">
+        </div>
+
+        <div class="service-item fade-in servico-lado-a-lado">
+            <div class="service-content">
+                <h4 class="service-title">Banho e tosa</h4>
+                <p>Mais que higiene: momentos de cuidado e bem-estar. Seu pet sai limpo, cheiroso e ainda mais bonito com nossos serviços de banho e tosa pensados para o conforto dele.</p>
+                <a href="https://wa.me/5543996093085" target="_blank" class="cta-button">Quero levar meu pet 🐾</a>
+            </div>
+            <img src="https://i.imgur.com/n5J2K3g.png" alt="Imagem Banho e Tosa" class="service-image">
+        </div>
+
+        <div class="service-item fade-in servico-lado-a-lado">
+            <div class="service-content">
+                <h4 class="service-title">Farmácia <span>Veterinária</span></h4>
+                <p>Tudo que seu pet precisa para se manter saudável. Nossa farmácia conta com medicamentos de alta qualidade, antipulgas, vermífugos e vitaminas, sempre com a orientação da nossa equipe.</p>
+                <a href="https://wa.me/5543996093085" target="_blank" class="cta-button">Quero levar meu pet 🐾</a>
+            </div>
+            <img src="https://i.imgur.com/YYU31sM.png" alt="Imagem Farmácia Veterinária" class="service-image">
+        </div>
+
+        <div class="service-item fade-in servico-lado-a-lado">
+            <div class="service-content">
+                <h4 class="service-title">Rações e <span>Acessórios</span></h4>
+                <p>Uma grande variedade de rações de alta qualidade, petiscos e os melhores acessórios para o seu amigo. Temos tudo para o conforto e a diversão do seu pet.</p>
+                <a href="https://wa.me/5543996093085" target="_blank" class="cta-button">Quero levar meu pet 🐾</a>
+            </div>
+            <img src="https://i.imgur.com/z1OA33c.jpeg" alt="Imagem Rações e Acessórios" class="service-image">
+        </div>
+    </section>
+
+    <section class="testimonials fade-in">
+        <h3 class="section-title">O que nossos <span>clientes dizem</span></h3>
+        <div class="testimonial-slider">
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/YqfpTDXP/1755282740872.jpg" alt="Foto do Cliente 1">
+                <p>"O atendimento da Dra. Jéssica é impecável. Cuidou do meu cachorro com muito carinho e profissionalismo. Recomendo de olhos fechados!"</p>
+                <strong>Ana Paula</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/133Z2mVg/1755283428738.jpg" alt="Foto do Cliente 2">
+                <p>"Minha gatinha saiu do banho e tosa parecendo uma princesa! O serviço é excelente e os produtos são de ótima qualidade."</p>
+                <strong>Carlos Eduardo</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/J4qLpD0V/1755283400037.jpg" alt="Foto do Cliente 3">
+                <p>"Encontrei a ração que eu tanto procurava para meu pet com um preço justo. A variedade de produtos é incrível!"</p>
+                <strong>Fernanda Lima</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/HsHm04p9/1755283376319.jpg" alt="Foto do Cliente 4">
+                <p>"Excelente atendimento e muito cuidado com os animais. Super recomendo!"</p>
+                <strong>Mariana Silva</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/v85M6Sdm/1755283350297.jpg" alt="Foto do Cliente 5">
+                <p>"A Dra. Jéssica é muito atenciosa e explica tudo direitinho. Confio muito no trabalho dela."</p>
+                <strong>Ricardo Oliveira</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/rsGkXz94/1755283308711.jpg" alt="Foto do Cliente 6">
+                <p>"Meu pet adora vir aqui! Sempre é bem tratado e volta para casa feliz e cheiroso."</p>
+                <strong>Patrícia Souza</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/QCZ3yccs/1755283260626.jpg" alt="Foto do Cliente 7">
+                <p>"Ótima variedade de produtos e rações de qualidade. Facilidade de encontrar tudo o que preciso para meu pet."</p>
+                <strong>Lucas Pereira</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/W3kV85FX/1755283234852.jpg" alt="Foto do Cliente 8">
+                <p>"O serviço de banho e tosa é impecável. Deixam meu cachorro lindo e com um cheirinho maravilhoso."</p>
+                <strong>Isabela Costa</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/Lsh2Y9Hd/1755283207670.jpg" alt="Foto do Cliente 9">
+                <p>"A farmácia veterinária tem tudo o que preciso para a saúde do meu pet, e o atendimento é sempre muito bom."</p>
+                <strong>Gabriel Rocha</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/sgT3gQC9/1755283174289.jpg" alt="Foto do Cliente 10">
+                <p>"Recomendo a Pet Central para todos os donos de pets em Apucarana. Confiança e qualidade em um só lugar!"</p>
+                <strong>Juliana Martins</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/FHr9vb8H/1755283118479.jpg" alt="Foto do Cliente 11">
+                <p>"Meu cachorro teve um problema de saúde e o atendimento da Dra. Jéssica foi fundamental para a recuperação dele. Sou muito grato!"</p>
+                <strong>Rafael Alves</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/xd7YLwCX/1755282984864.jpg" alt="Foto do Cliente 12">
+                <p>"Sempre encontro novidades e promoções ótimas para o meu pet. Adoro a variedade de acessórios e brinquedos."</p>
+                <strong>Beatriz Oliveira</strong>
+            </div>
+            <div class="testimonial-item">
+                <img src="https://i.postimg.cc/YqfpTDXP/1755282740872.jpg" alt="Foto do Cliente 13">
+                <p>"O atendimento da Dra. Jéssica é impecável. Cuidou do meu cachorro com muito carinho e profissionalismo. Recomendo de olhos fechados!"</p>
+                <strong>Ana Paula</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <h3 class="section-title">Sobre a Dra. Jéssica</h3>
+        <div class="about-content fade-in">
+            <img src="https://i.imgur.com/KpPEKQt.png" alt="Dra. Jéssica Moreira Padilha" class="dra-photo fade-in">
+            <div class="about-text">
+                <p><strong>Dra. Jéssica Moreira Padilha</strong></p>
+                <p>Médica Veterinária – CRMV-PR 11026</p>
+                <p>Fundadora da Pet Central Apucarana</p>
+                <p>Formada em Medicina Veterinária pela UNOPAR em 2012, a Dra. Jéssica Moreira Padilha dedica sua carreira ao cuidado e bem-estar de cães e gatos. Com mais de uma década de experiência, atua com excelência em clínica geral, prevenção, diagnóstico e tratamento, sempre priorizando o conforto e a saúde dos pets.</p>
+                <p>Como fundadora da Pet Central Apucarana, lidera uma equipe comprometida em oferecer atendimento humanizado, serviços de qualidade e um espaço acolhedor para tutores e animais.</p>
+                <a href="https://wa.me/5543996093085" target="_blank" class="cta-button fade-in">Quero levar meu pet 🐾</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="location">
+        <h3 class="section-title fade-in">Onde nos encontrar</h3>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7315.163497684656!2d-51.455968622289994!3d-23.547541099999993!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ec995c9cf965ab%3A0x71294e64b30d1a85!2sPet%20shop%20Pet%20Central%20Apucarana!5e0!3m2!1spt-BR!2sbr!4v1755293117584!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="fade-in"></iframe>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Removendo a animação do título principal para que ele fique sempre visível.
+            const title = document.querySelector('.title-animation');
+            if (title) {
+                title.classList.remove('title-animation');
+            }
+
+            // Animação de slide para a imagem principal
+            const heroImage = document.querySelector('.hero-image');
+            if (heroImage) {
+                heroImage.classList.add('is-visible');
+            }
+
+            // Animação de fade-in para elementos que aparecem ao rolar a página
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
